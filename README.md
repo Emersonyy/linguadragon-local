@@ -1,229 +1,99 @@
 # LinguaDragon Local 🐉
 
-Live Japanese and English captions with Chinese translation, contextual reply suggestions, and phone viewing — built for macOS.
+Follow Japanese or English speech with live Chinese captions on your Mac. In **AI Interview**, select a question to get a short Japanese answer with furigana, then read a longer follow-up when you're ready. You can also follow the conversation from your phone.
 
-**Version:** 0.9  
-**Platform:** Apple Silicon · macOS 26 or later  
-**App interface:** Chinese
+**Apple Silicon · macOS 26+ · Chinese interface**
 
-## Overview
+> **Version guide** — This README describes the **1.2 desktop build**. The [downloadable archive](./LinguaDragonLocal-0.9-GitHub.zip) contains the **0.9 app and source**. Version 1.2 is not yet packaged in this repository. The interview workflow, per-file preparation and newer caption controls below require a newer build than 0.9.
 
-LinguaDragon Local helps you follow meetings, interviews, lectures, and videos in Japanese or English.
+## Start translating
 
-Speech recognition and translation run locally on your Mac after the required language packs are downloaded. Optional Codex integration provides contextual replies based on the conversation and your reference documents.
+1. Extract the archive, move **LinguaDragonLocal.app** to Applications and open it. The bundled app is ad-hoc signed and not notarized by Apple. If macOS blocks it, review the source and the options in **System Settings → Privacy & Security**.
+2. Open **离线设置 / 下载语言包**. Prepare speech recognition for Japanese or English and download the corresponding translation pack to Simplified Chinese. For your own replies, also prepare Chinese → Japanese or Chinese → English.
+3. Choose **声音来源** (audio source) and **对方语言** (speaker language). Click **开始翻译** and grant the requested permission. Use **查看演示** to explore the interface without live audio.
 
-## Features
+| To hear | Choose | Setup |
+| --- | --- | --- |
+| A meeting, lecture or video playing on the Mac | System audio | Allow screen and system audio capture, then select the app or screen in the macOS picker. |
+| Someone speaking nearby | Microphone | Allow microphone access. For an external mic, first choose it in System Settings → Sound → Input. |
 
-### Live transcription and translation
+Stop translation before changing sources or input devices. The app listens to one source at a time and does not identify individual speakers.
 
-- Transcribe Japanese or English and translate it into Chinese.
-- Show recognition and translation previews while the speaker is still talking.
-- Capture system audio from a selected application or screen.
-- Listen through the built-in microphone or an external microphone.
-- Display Chinese captions in a floating desktop window.
+## Live captions and Japanese recognition
 
-### Context-aware replies
+The main view shows the original speech and a Chinese preview while the speaker is talking. The preview can change before the sentence is finalized. Use **窗口置顶** to keep the window above other apps. The **不透明度** slider adjusts the main window from 35% to 100% and remembers your choice.
 
-- Select a caption and ask Codex for a suggested response.
-- Include up to five preceding caption entries to provide context.
-- Combine related questions and interpret ambiguous transcription using the surrounding conversation.
-- Display Chinese and Japanese replies with Japanese reading annotations.
-- Type your own Chinese response and translate it into Japanese.
-- Replies are never automatically sent or spoken.
+Choose **桌面字幕模式** for a transparent floating window with Chinese captions.
 
-### Reference documents
+| Gesture | Action |
+| --- | --- |
+| Drag the text | Move the caption window |
+| Drag the bottom-right corner | Resize the caption area |
+| Scroll over the text | Adjust the font size |
+| Click once | Choose black or white text, close captions or return to the main window |
+| Double-click | Show the main window |
 
-- Attach a folder containing prepared notes, papers, or interview materials.
-- Support text-based PDF, DOCX, Markdown, and UTF-8 TXT.
-- Retrieve relevant passages when requesting a Codex reply.
-- Save the reference-folder association and your background information with a meeting project.
+For technical Japanese, enable **日语片假名增强** in offline settings. It uses terminology hints, the previous five segments and terms extracted from reference documents. Add recurring corrections one per line, such as `ミュテックス=ミューテックス`. Remove a line to undo that rule. The rules are saved locally.
 
-### Phone viewing
+## AI Interview (1.2)
 
-- Scan a QR code to open the companion page in your phone's browser.
-- View live recognition and Chinese translation previews.
-- Select finalized captions and request replies from your phone.
-- Enter Chinese text and receive Japanese translation with reading annotations.
-- No APK or separate mobile app is required.
+Open **AI 面试**. Manual mode is the default. You can listen and translate without requesting an answer for every sentence.
 
-### Meeting records
+### Prepare from multiple documents
 
-- Create named meeting projects.
-- Save transcripts locally.
-- Export a transcript PDF manually or automatically on normal app exit.
+1. Enter the role or research area, key terms and your own experience. Distinguish your work from the requirements of a job or the findings of a paper.
+2. Put your notes in a dedicated folder and choose **选择稿件文件夹**. Keep the reference toggle on. Open **查看明细** to check file names, extracted passages, question counts and reading warnings.
+3. Click **提前备答 · Codex**. The app processes each readable file separately and groups the resulting questions by file name. Expand a question to read its answer. You can stop preparation and keep completed results, or use **重试失败项** to retry only the files that failed.
+4. After changing the files, click **重新读取** and prepare again. Preparation uses Codex allowance for each file. You can skip it and ask a new question directly.
 
-## Requirements
+For example, a document listing three preferred placements can lead to separate questions about their order, why you chose the first one and how your experience fits it. A question asking for the list needs a different answer from a follow-up asking why.
 
-| Component | Requirement |
-|---|---|
-| Mac | Apple Silicon |
-| Operating system | macOS 26 or later |
-| Local captions | Downloaded speech-recognition and translation language packs |
-| Microphone mode | macOS microphone permission |
-| System audio mode | macOS capture authorization and source selection |
-| Phone viewing | Mac and phone on the same trusted local network |
-| Optional Codex replies | Compatible Codex CLI, your own ChatGPT-based Codex login, internet access, and available usage allowance |
-| Optional local reply model | Apple Intelligence and an available system language model |
+**Supported files** include text-based PDF, Word (.doc and .docx), Markdown (.md and .markdown) and UTF-8 .txt. Run OCR on image-only scans first. Export slides to a searchable PDF. The app indexes text locally and uses keyword matching. Preparation samples up to 20 passages across each file, so long documents may contain questions it misses.
 
-The included application is built for **arm64** and does not support Intel Macs.
+### Answer a question
 
-Basic local transcription and translation do not require an OpenAI API key or Codex login. Optional Codex replies use the signed-in account's allowance.
+- **Choose a caption.** Start translation, open **选句** and click **回答此句**. If recognition split the question, select the last fragment. The app includes up to three preceding segments and their available translations, plus recent suggested answers to help resolve follow-ups.
+- **Answer before the sentence ends.** Click **立即回答** to use the current live caption, or type a question in the input box.
+- **Enable automatic replies** with **开始自动回答**. The app looks for question cues in live speech. **暂停自动回答** stops automatic requests while captions continue.
+- **Review the result.** The first line is a short spoken answer. **接着说** adds a longer continuation below it without replacing the opening. Both include Japanese readings and Chinese translations. Choose **仅短答** to skip the continuation. Use **问答** to revisit an answer, inspect its context or regenerate it.
 
-## Download and Installation
+A matching prepared answer can appear immediately. For a new question, an available Apple Intelligence model can draft the opening while Codex works in parallel. The first usable opening stays visible. Codex generates the continuation separately. Speed depends on the Mac, network and service availability. Interview mode skips web search. Check names, readings, rankings and personal claims before using a draft.
 
-1. Download `LinguaDragonLocal-0.9-GitHub.zip` from this repository.
-2. Extract the archive.
-3. Move `LinguaDragonLocal.app` to your Applications folder.
-4. Open the app.
-5. Open **Offline Settings (`离线设置`)** and prepare the required language packs.
-6. Select Japanese or English and choose an audio source.
-7. Click **Start Translation (`开始翻译`)**.
+## Meeting replies and projects
 
-The included app is ad-hoc signed and **not notarized by Apple**. macOS may block a downloaded copy. If you trust the source, review the available option in System Settings → Privacy & Security, or build the app yourself.
+In the regular translation view, choose **帮我回复** or **回复此句** on a finalized caption. Add a question of your own, choose whether to include reference material and request a reply. Regular Codex replies can use the preceding translated conversation and search public sources when references are insufficient. You can also type your own Chinese response and translate it locally. Copy the plain Japanese or the annotated version. The app never sends a draft to meeting participants or speaks it aloud.
 
-## Choosing an Audio Source
+Use **新建工程** to save a transcript. Each project has a folder under `~/Desktop/会议记录/`. The app saves the original text and translations to `会议工程.json` as you go. **打开** reopens a project. **导出 PDF** exports it on demand. A normal quit also exports the active project. Force-quitting cannot trigger that export. Projects remember the reference folder path and background information. Select the folder again if you move it.
 
-### System audio
+## Use a phone as a second display
 
-Use this mode for meetings or videos playing on your Mac.
+Connect the Mac and phone to the same trusted Wi-Fi network. On the Mac, choose **手机显示 · 扫码** and scan the QR code with your phone. Keep the Mac awake and the app open. No APK, iPhone app or separate phone login is required.
 
-When prompted, select the application or screen containing the audio you want to capture.
+The browser shows live previews, recent captions and history. Select a finalized line to ask Codex, or type Chinese to get Japanese with furigana. When AI Interview is open on the Mac, **面试速答** requests a short answer and shows the follow-up on the phone.
 
-### Microphone
+The pairing link uses a session token over **unencrypted local HTTP**. Keep the QR code private. Stopping sharing invalidates the link. If the phone cannot connect, check local network permission, firewall rules and guest Wi-Fi isolation. Sharing your entire screen may still reveal app windows or notifications.
 
-Use this mode to listen to nearby speakers or an external audio source.
+## What stays local?
 
-For an external microphone:
+| Feature | Requirements and data flow |
+| --- | --- |
+| Speech recognition, translation, captions and PDF export | Run on the Mac after language setup. No OpenAI API key or Codex login is needed. The app does not save captured audio or screen video. |
+| Local drafting | Requires Apple Intelligence to be enabled and the system language model to be available. Local drafting alone does not disable parallel Codex requests in AI Interview. |
+| Codex replies, preparation and detailed answers | Require a compatible Codex CLI, your own ChatGPT sign-in, internet access and available usage allowance. Requests may include the question, conversation context, background, file names and enabled document excerpts. Automatic mode can send requests without a click for each question. |
+| Phone display | Shares captions and replies with the paired browser over the local network. Processing stays on the Mac or uses the selected Codex features. |
 
-1. Connect the microphone.
-2. Select it in **System Settings → Sound → Input**.
-3. Choose microphone mode in LinguaDragon Local.
-4. Start translation and grant microphone access if requested.
+For Codex setup, sign in with your own ChatGPT account using `codex login` and check `codex login status`. The app does not retrieve private memories from unrelated Codex chats. For local captions only, leave interview automation off and skip Codex preparation and reply requests.
 
-Stop translation before changing the audio source or input device.
+## Build from source
 
-The app does not mix system audio and microphone input simultaneously or automatically distinguish speakers.
+Extract the archive and open Terminal in the directory containing `build.command`, `Source/`, `Vendor/` and `LinguaDragonLocal.app/`. Use Xcode with Swift, Clang and a macOS SDK that includes the macOS 26 APIs.
 
-## Using Codex Replies
-
-1. Set up a compatible Codex CLI and sign in using your own ChatGPT account.
-2. Select a finalized caption in the app or on the phone page.
-3. Choose Codex and optionally enter a specific question.
-4. Enable reference documents if you want them included.
-5. Request a reply.
-
-The app sends the selected caption, up to five preceding caption entries, your question and background, and any retrieved reference excerpts.
-
-It does not automatically access hidden memories from other Codex conversations.
-
-Results include Chinese and Japanese suggestions. Japanese reading annotations are generated locally and may contain errors, especially for names and specialist terminology.
-
-## Using Reference Materials
-
-1. Place your materials in a dedicated folder.
-2. Create or open a meeting project.
-3. Click **Select Reference Materials (`选择参考资料`)**.
-4. Describe your role or background where appropriate.
-5. Keep document references enabled when requesting a reply.
-
-Supported formats:
-
-- PDF with an extractable text layer
-- Word `.docx`
-- Markdown `.md` and `.markdown`
-- UTF-8 `.txt`
-
-Scanned PDFs require OCR before use. PowerPoint files are not directly supported; export them as text-based PDFs first.
-
-Retrieval uses keyword matching and bounded text extraction. It may miss relevant passages, and large documents can take longer to process. Only selected excerpts are sent with a Codex request, rather than the entire folder.
-
-The project stores the folder path. If you move the folder, select it again.
-
-## Connecting Your Phone
-
-1. Connect your Mac and phone to the same trusted Wi-Fi network.
-2. Open **Phone Display (`手机显示`)** on the Mac.
-3. Scan the QR code and open the link in your phone's browser.
-4. Keep the Mac awake and the app running.
-
-The phone page displays incremental recognition and translation previews, recent captions, and reply controls. It polls for updates every 250 ms after each completed request; actual latency depends on processing and network conditions.
-
-Stopping phone sharing invalidates the pairing link. Scan the new QR code after starting a new session.
-
-The connection uses token-protected, **unencrypted local HTTP**. Keep the QR code private and use a trusted network. Guest Wi-Fi isolation or firewall rules may prevent devices from connecting.
-
-Phone reply requests do not open the desktop reply panel. However, whole-screen sharing may still reveal application windows, system prompts, or notifications.
-
-## Saving Meeting Records
-
-Create a project to save the meeting transcript.
-
-Project files are stored under:
-
-```text
-~/Desktop/会议记录/
-```
-
-The app saves project data locally and exports a PDF on normal exit. You can also export a PDF manually.
-
-A forced quit or power interruption cannot trigger the exit-time PDF export. Saved project data can be reopened later.
-
-## Privacy
-
-- Speech recognition and translation run locally after language-pack setup.
-- The app does not store captured audio or screen video.
-- Optional Codex requests send the selected text, preceding context, and enabled document excerpts to the service.
-- The distribution package contains no personal meeting records, reference documents, API keys, or login credentials.
-- Each user should sign in with their own Codex account.
-
-## Build from Source
-
-Extract the distribution archive and open a terminal in its project directory.
-
-Run:
-
-```sh
+~~~sh
 zsh build.command
-```
+~~~
 
-Building requires Swift, Clang, and an Apple SDK with the macOS 26 APIs used by the project.
+The script compiles the QR library and Swift sources for arm64, replaces the executable in the included app bundle and applies an ad-hoc signature. Keep the bundle in place for its icon, resources and Info.plist. Building the 0.9 archive produces 0.9, not 1.2.
 
-The build script:
+## License and attribution
 
-1. Compiles the bundled QR-code implementation.
-2. Compiles the Swift sources for Apple Silicon.
-3. Replaces the executable inside `LinguaDragonLocal.app`.
-4. Applies an ad-hoc signature.
-
-Keep the included app bundle in place because it supplies the resources, icon, and `Info.plist`.
-
-## Package Structure
-
-```text
-LinguaDragonLocal-0.9/
-├── README.md
-├── .gitignore
-├── build.command
-├── Source/
-├── Vendor/
-├── THIRD_PARTY_NOTICES.txt
-└── LinguaDragonLocal.app/
-```
-
-## Limitations
-
-- Recognition and translation accuracy depend on speech clarity, terminology, and local model performance.
-- Live previews may change as recognition is corrected.
-- Response time depends on device resources, network conditions, and Codex processing.
-- Reference retrieval is not a complete analysis of every document.
-- Japanese reading annotations may be incorrect.
-- The current interface is primarily Chinese.
-- The included binary is not Apple-notarized.
-
-## License and Attribution
-
-The bundled QR-code library by Project Nayuki retains its MIT license notice. See `THIRD_PARTY_NOTICES.txt`.
-
-No license has yet been selected for the original application code or artwork.
-
-LinguaDragon Local is an independent project and is not an official OpenAI product.
+The QR code library by Project Nayuki retains its MIT license notice in `THIRD_PARTY_NOTICES.txt`. No license has been selected for the original application code or artwork. LinguaDragon Local is an independent project and is not an official OpenAI product.
