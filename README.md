@@ -4,11 +4,17 @@ Follow Japanese or English speech with live Chinese captions on your Mac. In **A
 
 **Apple Silicon · macOS 26+ · Chinese interface**
 
-> **Version guide** — This README describes the **1.2 desktop build**. The [downloadable archive](./LinguaDragonLocal-0.9-GitHub.zip) contains the **0.9 app and source**. Version 1.2 is not yet packaged in this repository. The interview workflow, per-file preparation and newer caption controls below require a newer build than 0.9.
+**[Download LinguaDragon Local 1.2 for Mac · App + source (ZIP)](https://github.com/Emersonyy/linguadragon-local/raw/refs/heads/main/LinguaDragonLocal-1.2-GitHub.zip)**
+
+The archive includes the Mac app, Swift and C source files, a build script and third-party notices. You only need Xcode if you want to rebuild the app.
+
+### What's new in 1.2
+
+Prepare questions from multiple interview scripts in one folder. Each file gets its own set of questions and follow-ups. Check the passage and question counts for each file, then retry only the files that failed.
 
 ## Start translating
 
-1. Extract the archive, move **LinguaDragonLocal.app** to Applications and open it. The bundled app is ad-hoc signed and not notarized by Apple. If macOS blocks it, review the source and the options in **System Settings → Privacy & Security**.
+1. Extract LinguaDragonLocal-1.2-GitHub.zip, move **LinguaDragonLocal.app** to Applications and open it. The bundled app is ad-hoc signed and not notarized by Apple. If macOS blocks it, review the source and the options in **System Settings → Privacy & Security**.
 2. Open **离线设置 / 下载语言包**. Prepare speech recognition for Japanese or English and download the corresponding translation pack to Simplified Chinese. For your own replies, also prepare Chinese → Japanese or Chinese → English.
 3. Choose **声音来源** (audio source) and **对方语言** (speaker language). Click **开始翻译** and grant the requested permission. Use **查看演示** to explore the interface without live audio.
 
@@ -92,7 +98,7 @@ Extract the archive and open Terminal in the directory containing `build.command
 zsh build.command
 ~~~
 
-The script compiles the QR library and Swift sources for arm64, replaces the executable in the included app bundle and applies an ad-hoc signature. Keep the bundle in place for its icon, resources and Info.plist. Building the 0.9 archive produces 0.9, not 1.2.
+The script compiles the QR library and Swift sources for arm64, replaces the executable in the included app bundle and applies an ad-hoc signature. Keep the bundle in place for its icon, resources and Info.plist.
 
 ## License and attribution
 
