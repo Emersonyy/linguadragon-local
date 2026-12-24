@@ -1,4 +1,4 @@
-# LinguaDragon Local 🐉
+# LinguaDragon – Local Translator 🐉
 
 Follow Japanese or English speech with live Chinese captions on your Mac. In **AI Interview**, select a question to get a short Japanese answer with furigana, then read a longer follow-up when you're ready. You can also follow the conversation from your phone.
 
